@@ -1,0 +1,8 @@
+# Colab GPU 런타임용: 모델 학습 (torch는 Colab에 기본 설치되어 있음)
+transformers
+datasets
+accelerate
+peft
+trl
+bitsandbytes
+scikit-learn

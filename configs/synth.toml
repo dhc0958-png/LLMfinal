@@ -1,0 +1,59 @@
+# 합성 데이터 생성 설정
+
+[llm]
+# 기본값은 Claude Opus 5.5 입니다. 대량 생성 비용을 줄이려면 여기서 모델을 직접 바꾸세요
+# (예: "claude-sonnet-5-5", "claude-haiku-5-5"). 바꾸기 전에 --n 20 정도로 품질을 먼저 비교해 보세요.
+model = "claude-opus-5-5"
+max_tokens = 16000
+seed_effort = "medium"     # 정상 민원 생성: 요구사항 JSON 일관성이 중요
+tone_effort = "low"        # 어조 바꾸기: 단순 재작성
+# 정책상 응답을 거절하면 서버가 다른 모델로 자동 재시도 (sync 모드에서만, 배치 API는 미지원)
+use_fallbacks = true
+
+[hf]
+# 무료 경로: Colab GPU 에서 오픈 모델로 생성 (--backend hf)
+# T4(16GB)는 7~8B 모델을 4비트로, A100 이면 load_in_4bit = false 로 더 빠르게.
+# 대안: "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct" (한국어 강함, trust_remote_code = true 필요 — transformers 버전에 따라 안 될 수 있음)
+#       "Qwen/Qwen2.5-3B-Instruct" (빠르지만 품질 낮음)
+# 1차(Qwen2.5-7B): 문장이 어색하고 '무례' 어조 변환이 30~45% 탈락, 한국어를 토큰을 많이 써서 느림
+# 2차: 카카오 Kanana 1.5 8B (한국어 특화, Apache-2.0, Llama 구조라 trust_remote_code 불필요)
+model = "kakaocorp/kanana-1.5-8b-instruct-2505"
+trust_remote_code = false
+load_in_4bit = true
+batch_size = 12
+tone_retries = 2           # 어조 검사에서 떨어진 것만 다시 생성
+per_request = 3            # 오픈 모델은 한 번에 적게 만들어야 JSON 이 덜 깨짐
+max_new_tokens_seed = 1600
+max_new_tokens_tone = 700
+temperature_seed = 0.9     # 다양하게
+temperature_tone = 0.7
+max_retries = 2            # JSON 이 깨지면 다시 생성
+
+[seeds]
+per_request = 5            # 요청 1번에 만들 민원 수
+personas = [
+  "20대 대학생, 짧고 인터넷 말투가 섞임",
+  "30대 직장인, 간결하고 논리적",
+  "40대 학부모, 걱정이 많고 설명이 김",
+  "50대 자영업자, 사정을 길게 설명함",
+  "60대 남성, 구어체와 사투리가 조금 섞임",
+  "70대 여성, 전화로 천천히 말하는 구어체",
+]
+
+[toxify]
+random_seed = 42
+max_injections = 3
+# one: 민원 1건 → 무작위 강도 1개 / all: 민원 1건 → all_levels 의 강도마다 1개씩 (LLM 호출은 어조 단계별 1번)
+variants = "all"
+all_levels = [0, 1, 2, 3, 3, 4, 4]
+# 강도 분포 (0 정중 / 1 정당한 분노 / 2 무례 / 3 욕설·모욕 / 4 협박·성희롱·스토킹)
+intensity_weights = { "0" = 0.15, "1" = 0.20, "2" = 0.20, "3" = 0.25, "4" = 0.20 }
+# '정식 절차 예고'처럼 강하지만 정당한 문장을 끝에 붙일 확률.
+# 이 문장은 정화 결과(정답)에도 그대로 남겨서, 모델이 정당한 항의까지 지우지 않도록 가르칩니다.
+legit_escalation_prob = { "0" = 0.2, "1" = 0.6, "2" = 0.2, "3" = 0.2, "4" = 0.2 }
+level3_weights = { PROFANITY = 0.45, INSULT = 0.45, DISCRIMINATION = 0.10 }
+level4_weights = { THREAT = 0.30, INTIMIDATION = 0.30, PRIVACY = 0.25, SEXUAL = 0.15 }
+
+[split]
+valid = 0.1
+test = 0.1
