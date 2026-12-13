@@ -40,7 +40,6 @@ tools/
 report/
 *.bak*
 
-# 발표 자료는 최종본만 올린다
+# 발표 자료는 발표 뒤 추가한 내용만 올린다
 presentation/*
-!presentation/LLM발표_20221278최동환.pptx
-!presentation/민원쿠션_발표대본.docx
+!presentation/LLM발표_20221278최동환_추가내용.pptx
