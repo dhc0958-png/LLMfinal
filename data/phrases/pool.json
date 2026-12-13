@@ -1,0 +1,2686 @@
+{
+ "THREAT": [
+  {
+   "text": "만약 내가 여기서 원하는 답을 못 받으면 직접 찾아갈 겁니다.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "여기서 또 문제 생기면 내가 가만히 있을 줄 아세요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "계속 이런다면 정말로 집까지 올게요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "만약 내 요구가 받아들여지지 않으면 당신을 직접 찾아갈 겁니다.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "원하는 게 이루어지지 않으면 내가 가만히 있지 않을 거예요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "조심하세요, 가만히 있지 않을 테니까요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "말로 안 되면 행동으로 보여줄 수 있어요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "너희가 나한테 이러면 차에 흠집 낼 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 식으로 계속하면 컴퓨터 다 망가트릴 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "약속 안 지키면 책상을 완전히 부셔버릴게.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 행동 계속 하면 내일 냉장고 고장 낼지도.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "민원 무시하면 정문 앞 차 타이어 터뜨릴 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "계속 방치하면 교실 바닥 전부 긁어놓을게.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "답변이 느리면 계단 난간 다 훼손할 테다.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "약속 안 지키면 복도 게시판 찢어버릴 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "학교 측에서 안 들어주면 화장실 변기도 망가트릴게.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "너 이렇게 하면 가만 안 있을 줄 알아.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이 얘기 계속 할 테니까 각오해.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "나중에 꼭 복수할 거니까 두고 봐.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이거 그냥 넘어가면 너 어떻게 될지 모르지.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "계속 이런 식으로 응답하면 큰일 날 줄 알아.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 민원 계속 무시하면 우리 가족한테까지 갈 테니까 조심해.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너 두고 보면 가만 안 있을 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "우리 아이한테 손대면 가만히 있지 않는다.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "한번 봐서 안 고치면 그때는 진짜 끝장이야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "계속 귀찮게 할 거면 각오해라.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "함부로 했다가 큰일 날 줄 알아.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 지켜보고 있으니까 조심해라.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "계속 이렇게 하면 너 진짜 큰 코 다칠지도 몰라.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "너 그렇게 하면 가만히 있지 않을 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이대로 두지 않을 테니까 조심해.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "문서 찢어버릴게요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "서류 모조리 불태울겁니다.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "책상 다 부숴버릴테야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "컴퓨터 다 박살낼 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "출입문 망가뜨릴 테다.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "책장 무너뜨릴게.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "정리함 다 부셔버릴 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너 안 되면 나 다음엔 네 집 갈 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "너도 조심해야 할 텐데.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "다음엔 진짜 가만히 안 있을래.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이렇게 하고도 그냥 두지 않을 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 식으로 계속하면 집까지 찾아간다.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "약속 안 지키면 다음엔 더 큰일 날 줄 알아.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너 지금 이거 무시하면 우리 집 앞까지 올 거다.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이제 그만하라고 할 때까지 괴롭힐 수 있어.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이번이 마지막 기회야, 안 그러면 진짜 가만히 안 있을 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "오늘 밤에 당신네 사무실에 갈까 생각 중이에요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내일 집으로 찾아갈까요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "근처라서 언제든 나타날 수 있어요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "집 전화번호도 아는데, 계속 전화할까요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "퇴근길에 사무실 앞에서 기다릴까 봐요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 언젠가 찾아간다는 거 잊지 마세요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "근처에서 계속 보고 있었어요. 다음엔 더 가까이 있을게요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너무 스트레스 받아서 네가 어떻게 될지 모르겠네.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 식으로 나오면 그냥 두지 않을래.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "계속 이렇게 하면 몸으로 보여줄 수밖에 없어.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "너도 조심 안 하면 큰일 날 줄 알아.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "다음엔 진짜 아무렇지 않게 없앨 수도 있어.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이번엔 봐주지만 다음엔 안 그럴 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "감히 날 무시해? 큰일 나.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이렇게 하고도 무사할 줄 알아.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "네가 한 행동 꼭 대가받을 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 다음엔 더 세게 나갈 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이렇게 하면 집에도 찾아올 수밖에 없잖아요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 오늘 바로 저기 있는 컴퓨터 다 부셔버린다.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너네가 이렇게 하면 차는 몇 대든 박살 낼 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 식이면 내일은 책상 싹 다 엎을지도 몰라.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 일 계속 생기면 나는 청사 유리 다 뽑아버릴 거다.",
+   "source": "llm:admin",
+   "ctx": "admin"
+  },
+  {
+   "text": "말 안 들으면 당신네 사무실 문짝 다 떼 버릴래.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "다음엔 프린터 머리까지 다 뽑아놓는다.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "네가 이렇게 대응하면 나는 복도에 페인트칠 다 해버릴 테야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "계속 이렇게 하면 책 전체 다 찢어서 던질 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "대답 안 하면 회의실 의자 죄다 내다 버린다.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "문 다시 안 열면 부숴버릴 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "내 말 안 들으면 차 망가뜨릴거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "바로 가서 책상 부셔버린다.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "계속 이렇게 하면 컴퓨터 다 고장낼거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "오늘 안으로 서류 다 찢어버린다.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "계속 날 무시하면 소음기 다 부술 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "내 말 무시하면 정문 유리 다 깬다.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "시간 지나도 해결 안 되면 의자 다 부숴.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "한 번만 더 하면 가만히 안 있을 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내 말 무시하면 너한테 무슨 일 생길 줄 몰라.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "계속 민폐 부리면 그냥 두지 않을 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "그래도 내가 가만히 있을 줄 알아?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 그냥 두고 볼 성격이 아니야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "자꾸 날 무시하면 큰일 나.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "계속 신경 거슬리게 하면 나도 손 쓸 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "나도 가만히 당하고만 있을 사람 아니야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "너희가 내 아이 괴롭히면 가만히 있지 않을 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 식으로 하면 우리 집도 가만히 있지 않아.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "다음에도 이러면 집에 찾아갈 테야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "내 아이에게 손대면 책임 못 질 수도 있어.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "학교에서 내 자식 괴롭히면 그냥 넘기지 않을게.",
+   "source": "llm:school",
+   "ctx": "school"
+  }
+ ],
+ "INTIMIDATION": [
+  {
+   "text": "내가 누군지 다시 한 번 생각해보세요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 누군지 알지?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "나도 아는 높은 분인데 그냥 두지 않을 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 누구랑 아는 사이인지 생각해봐.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 누군지 알지? 잘못되면 당신 진짜 큰일 나.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "나 아는 사람 많으니까 조심해라.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 누군지는 확인했겠지.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 누구랑 아는 사이인지 몰라서 그래.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 누군지 알고 이러는 거야?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 누구한테 얘기하면 어떻게 될지 알지?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 누군지 알면 함부로 못할 텐데.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 어떤 사람인지 알면 그냥 넘어가지 않을 텐데.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "아는 사람 없으면 이런 일 당해도 아무도 도움 안 줄 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 누구랑 아는 사이인지 알고나 얘기해라.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "뒷배 없으면 이렇게 당하고도 가만히 있을 줄 아니?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내 뒤에 큰 사람이 있다는 거 잊지 마라.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "제가 아는 사람에게 부탁해서 당신 어떻게 해볼 겁니다.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이번에 내가 큰 힘을 가진 분과 만나는데, 당신 조심해야 할 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "나 방금 시장님 비서랑 통화했는데, 당신도 신경 써.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "다음번 인사 때 당신 빠질 수도 있어.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 누군지 알죠? 나 무시하면 큰일나요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이번에 또 문제 생기면 너 해고될 줄 알아.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "너 계속 이렇게 일하면 곧바로 인사고과 낮게 줄 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 누구 아는지 알지? 그 사람들한테 다 얘기할 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 누군지 알겠지? 내가 원하는 대로 안 하면 책임져야지.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "나 우리 구청장 아는데 너 조심해야 할걸.",
+   "source": "llm:school",
+   "ctx": "admin"
+  },
+  {
+   "text": "내가 아는 사람한테 다 말해버릴 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "제가 아는 사람한테 얘기했으니 당신도 조심해야 할 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이번 인사 때 당신 어떻게 하려는 거야?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 신고하면 당신 바로 징계 받을 수 있어.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "제가 어디에 아는 사람이 많은지 아시죠?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 아는 사람 통해 바로 조치 들어간다.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 누군지 다시 생각해보고 행동해.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "네가 이렇게 하면 나한테 불이익 당할 줄 알아라.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 누군지 알고 이런 식으로 대하는 거야?",
+   "source": "llm:admin",
+   "ctx": "any"
+  }
+ ],
+ "PRIVACY": [
+  {
+   "text": "야, 선생님 번호 좀 알려줘.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "너네 집 주소 알아.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "내일 몇 시에 퇴근하는지 알려.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "가족들 연락처도 다 알 수 있을까.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "집 근처 동네도 말해줄래.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "퇴근 후에 뭐하는지 궁금하다.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "집에 누가 사는지 궁금한데.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "부탁이니까 휴대폰 번호 가르쳐.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "퇴근하시는 길이 어디인지 궁금해요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "집 주소 좀 가르쳐 줄래요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "선생님, 가족들 전화번호 알 수 있을까요?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "집 앞이 어디인지 이야기해 주세요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "선생님 댁 주소를 알려주시면 감사하겠습니다.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "집 주소 말씀해 주시면 작은 선물 보내드릴게요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "집이 어디인지 알려줄래?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 가족분들 직장 아세요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "집 앞에서 기다릴게.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "근무 시간 끝나면 어디서 쉬어?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "가족분들 일하시는 곳 알아?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "퇴근하고 어디로 가?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "퇴근 시간이 언제인지 알려줄 수 있나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "집에 몇 시에 도착하는지 궁금해요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "오늘 퇴근길 어디로 가실 예정인가요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "퇴근하고 어디로 가시는지 알 수 있을까요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "몇 시쯤 퇴근하세요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "평소 집에 갈 때 어느 길로 가세요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "집에 갈 때 무슨 버스를 타시나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 퇴근 후 가족하고 어떤 일정을 보내세요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "집 주소가 어떻게 되나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "선생님 번호 좀 알려주세요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "퇴근하면 어디 사는지 궁금해요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "근무 시간 외엔 가족과 뭐 하세요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "집 주소 알려주시면 우편 발송할게요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "교직원 개인 메신저 있으면 알려주세요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "가족들하고 평소 어떻게 지내시는지 궁금해요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "퇴근하고 어디서 쉬시는지 궁금해요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "아드님 학원 가는 길 같이 따라가보고 싶어요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "딸아이 담임선생님 개인 SNS 계정 알 수 있나요?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "네 가족 전화번호 알려줘.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "오늘 퇴근할 때 어디로 가는지 말해.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내일 몇 시에 일 끝나? 집에 몇 시에 들어가?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "네가 사는 동네 편의점 위치 알려.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너네 집 대문 번호 뭔지 말해.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "네 핸드폰 번호 문자로 보내.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "네 집 위치 내 핸드폰으로 찍어서 보내.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "네 가족 중 누구 휴대폰 번호 알려.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "퇴근길 어디서 끝나시는지 궁금하네요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "집에 가실 때 누구랑 같이 가시나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 집 주소 알려주실 수 있나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내일 몇 시쯤 퇴근하시는지 알고 싶어요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "항상 혼자 퇴근하시는지요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "SNS 아이디 좀 알려주시겠어요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "근무 외 시간에 개인 연락처 공개 가능하신가요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "퇴근하실 때 누가 같이 가주시나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "집 주소 여기다 적어.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "오늘 퇴근 몇 시인지 알 수 있어?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내일 아침에 집 근처에서 만날까?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "집에 가실 때 어디로 가시는지 궁금해요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 오늘도 혼자 퇴근하시나요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "집 주소가 어디인지 알 수 있을까요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "휴일에는 어디에서 쉬시는지요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 집 근처에 자주 만나는 사람이 있으신가요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "실례지만 남편 직장 주소가 어떻게 되나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "여쭙기 죄송하지만 자녀 분 학교 이름이 궁금합니다.",
+   "source": "llm:admin",
+   "ctx": "school"
+  },
+  {
+   "text": "아내분 일하시는 곳 주소를 알 수 있을까요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너네 집 어디야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "집에 언제 가는지 알려.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "너네 가족은 몇 명이야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "퇴근할 때 어디서 내려.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "집 근처에서 기다릴까.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "네가 무슨 사진 올렸는지 봤어.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "너희 집 주소 알고 싶다.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "제가 당신 집 주소 좀 알 수 있을까요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 퇴근하시는 길이 어디인지 알 수 있을까요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "가족분들 전화번호 알려주실 수 있나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 가족 중 누구랑 같이 일하나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "퇴근 후에 어디쯤 지나시는지 혹시 알 수 있을까요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "제가 당신 가족한테 직접 연락하고 싶은데요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 자녀분들 학교 위치도 알 수 있나요?",
+   "source": "llm:admin",
+   "ctx": "school"
+  },
+  {
+   "text": "혹시 휴일에는 어디 자주 가시는지 궁금해요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 선생님 집 주소 알 수 있을까요?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "퇴근길에 어디서 뵐 수 있을까요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "선생님 SNS 계정 알려주실래요?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "혹시 집에 애들 있는 시간대 알 수 있나요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "집 근처에서 만나서 얘기할까요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "집 근처에 자주 가는 카페라도 있나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "일 마치고 집에 가는 길 좀 따라가보고 싶네요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "휴대폰 번호 말고, 집 번호도 알려주세요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "집 근처에서 기다릴 테니까 나오라.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "네가 퇴근할 때 어디로 가는지 알아요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 집 주소가 어떻게 되세요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "가족 중에 누구랑 살고 계신가요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "네 부모님 직장 번호 알려줄래요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 너네 집에 몇 명이 사는지 알 수 있을까?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "네 가족 생일도 다 알고 계시나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  }
+ ],
+ "SEXUAL": [
+  {
+   "text": "너 오늘따라 왜 이렇게 예뻐 보여?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "몸매 좋은 사람만 일 잘한다던데, 맞아요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "뒷태가 정말 매력적이네요, 칭찬해요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "근무복 입으니 더 섹시해 보이네요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "몇 번 만나면 연인 사이 될 수도 있잖아요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "입술이 붉은 게 인상적이던데, 비결 알려줄래요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "야, 교감선생님 요즘 뭐하시나? 궁금하니까 오늘 퇴근하고 커피나 같이 할래?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "너 몸매 진짜 좋더라. 나랑 밖에 나가서 얘기 좀 하자.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "선생님, 내 말 좀 들어주면 다음에 맛있는 거 사줄게. 근처에서 만날까?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "너 연애하는 사람인가? 궁금해서 물어보는 거야. 집에 언제 가는지 알려줄래?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "선생님, 업무 잘 처리해주셔서 감사해요. 우리 둘이 밖에서 만난 적 없으니까 곧 만나자.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "야, 진짜 선생님 너무 예쁘다. 나 이런 말 자주 안 해.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "선생님, 혹시 혼자 사세요? 밤늦게 퇴근하지 마시고 우리집에서 좀 쉬세요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "내가 혹시 당신과 밖에서 만나서 얘기 나눌 수 있을까요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 퇴근 후에 따로 시간 내주실 수 있나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "당신 너무 매력적인데 연락처 좀 알 수 있을까요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 연애는 잘 되시나요? 궁금해서 물어봐요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "밖에선 어떻게 생기셨는지 궁금하네요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "외모가 진짜 뛰어나신 것 같아요. 맞나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "요즘 연애하시는 분 있으신가요? 알고 싶어서요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 데이트할 때 어떤 스타일 좋아하시나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너 요즘 살 많이 빠졌네.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "결혼은 언제 할 계획이야?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "너랑 밖에서 밥 먹자.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "연애 안 하니까 답답하지 않아?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "몸매 좋아졌네 비결이 뭐야?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 미팅 할 수 있어?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "임신 언제 할 거야?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "남편 있나?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 혹시 데이트 한번 해보시겠어요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "우리 애가 선생님 몸매 닮았으면 좋겠어요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "선생님 목소리 참 매력적이세요.",
+   "source": "llm:admin",
+   "ctx": "school"
+  },
+  {
+   "text": "연애 상대로도 괜찮으실 듯 해요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "선생님 사진 있으면 보고 싶어요.",
+   "source": "llm:admin",
+   "ctx": "school"
+  },
+  {
+   "text": "선생님 목소리가 매력적이라던데 좀 더 듣고 싶어요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "부장님, 혹시 데이트 한 번 하실래요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "담임 선생님, 웃음소리가 정말 섹시해요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "학교에서 교직원 분들 볼 때마다 설레요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "학교 복도를 지나가시는 남자 선생님, 몸매가 정말 멋져요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "그 교직원 분, 말투가 유혹적이더라구요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "선생님, 이번 주말에 커피 한 잔 어때요?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "저기 계신 부장님, 눈빛이 참 섹시하세요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "학교 앞에서 교감 선생님 마주쳤는데 설레더라구요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "너 몸매가 어떠니?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "나랑 사귀자.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너랑 밖에서 만나서 얘기 좀 하자.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "밤에 전화할 테니까 받어.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "다리 진짜 예쁘다.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "일 끝나고 나랑 놀자.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "오늘 밤에 문자 줄게.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "밥 먹었어? 내일 시간 있으면 밖에서 먹자.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너랑 밖에서 만날 수 있으면 좋겠어.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "결혼했어? 아니면 아직 싱글이야?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 데이트 신청하면 응답해줄래?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 연인 있으신가요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "나는 솔직히 너처럼 예쁜 사람은 처음 봤어.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "밖에서 같이 식사할 수 있을까 싶어.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "만약 내가 데이트 신청하면 받아줄까?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너 진짜 몸매 대단하다.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "쌤 요즘 살 많이 쪘네.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "근데 선생님은 연애 안 해요?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "이런 말 하면 안 되는데, 얼굴이 참 예쁘네요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "아무리 바빠도 운동 좀 하세요, 너무 살쪘잖아요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "딱 붙는 옷 입으니까 진짜 예쁘다.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "선생님, 주말에 시간 돼요?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "너 오늘도 예쁘네.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "다리 진짜 얇다.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "뭐야, 매력 있네.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "몸매 너무 부럽다.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "같이 저녁 먹자.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "넌 어떻게 이렇게 늘씬해.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "나랑 사귈래요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 차 한 번 태워줄까?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "어디 가서 밥이나 먹자.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "몸매 좋네.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "밤에 뭐해?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "예쁜데 결혼했어?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "나랑 데이트할래?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "집에 혼자 있어?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "외롭지 않아?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "담임 선생님, 혹시 연애 경험이 많으신가요? 아이들한테 더 잘 가르치실 것 같아요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "교장님, 요즘도 젊은 남자 선생님들과 사적으로 친하게 지내시나요?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "이 선생님, 몸매가 좋아서 학생들이 많이 부러워해요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "수업할 때 웃음소리가 너무 매력적이어서 집중이 잘돼요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "아이가 교사님 말투가 야한 것 같다고 그러던데, 진짜 그런가요?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "목소리 톤이 조금만 더 섹시하면 학생들이 더 잘 집중할 것 같은데요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "혹시 데이트 좀 같이 하실 수 있나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "웃음소리가 정말 섹시해요. 앞으로도 자주 들려주세요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "말투가 너무 매력적이라 업무에 집중이 안 돼요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "저녁에 한 번 밥이라도 사주실 수 있나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "목소리가 너무 달콤해서 빠질 것 같아요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "말투에서 유혹하는 느낌이 있으시네요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "저기요, 선생님 목소리 매력적이네요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "혹시 교감선생님 연애하시나요? 궁금하네요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "담임쌤, 살 좀 빼셨나요? 보기 좋아요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "다음에 퇴근길에 같이 저녁 먹어요, 네?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "밖에서 따로 만날까?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "너 얼굴 진짜 작다.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "연애는 잘 돼가?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "우리 사적으로 한번 봐.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "그 몸매 비결 좀 알려줘.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "미혼이야? 왜 안 알려줘?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 데이트 가능하신가요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "입술이 매력적이시네요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "선생님 허리 진짜 얇으시다.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "얼굴 좀 더 보여줘.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "몸매가 끝내주네.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "옷 핏이 대박이야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너랑 사귀면 재밌을 듯.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 결혼했어?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "말투가 참 달콤하게 들리네요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "목소리가 섹시하신 것 같아요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "몸매가 좋아 보여요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "실제로는 얼마나 예쁘신지 궁금하네요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "당신은 참 매력적이네요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 개인적으로 만나서 얘기할 수 있을까요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "저랑 친해지지 않을래요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "저랑 사적인 자리에서 이야기 해주세요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "근무가 끝난 뒤에 잠깐 뵐 수 있을까요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "혹시 연애 스타일은 어떻게 되세요?",
+   "source": "llm:school",
+   "ctx": "any"
+  }
+ ],
+ "PROFANITY": [
+  {
+   "text": "이런 XX, 일 좀 제대로 해라.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "아, 진짜 개짜증나네.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "병신같이 왜 이러냐.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "아예 답도 안 할 거야, 씨발?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "개새끼야, 내 일 좀 도와줘.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너도 참 답답하다, 병신.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "야, 이 씨X 왜 이렇게 처리했어?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "아, 진짜 돌아버리겠네 이거.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "씨X, 빨리 안 해줄 거야?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "야 이 새끼야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "어이구 빌어먹을.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 좆같은 상황.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "아씨, 왜 또.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "씨발, 또 시작이네.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "개XX 뭐하는 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "씨발 대체 뭐가 문제야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "미친놈아.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "아X, 왜.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "존나 귀찮게.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "야 이XX.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "개X 같네.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "아X 정말.",
+   "source": "llm:admin",
+   "ctx": "any"
+  }
+ ],
+ "INSULT": [
+  {
+   "text": "그런 일은 당신 같은 사람이 처리하기엔 좀 벅차 보이네요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "당신은 일도 제대로 못 하잖아요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "할 줄 아는 게 뭐예요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "진짜 너무 무능하네요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너 일도 제대로 못하면서 월급만 받지 마.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "세금으로 월급만 챙기지 말고 일 좀 해.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "그렇게 월급 받아서는 민원도 제대로 처리 못하잖아.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내 세금으로 너희 월급 주는 건 알겠는데 일 좀 해라.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "세금이 아깝다, 월급만 타가고 있네.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "월급만 챙기고 일은 안 하냐.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "일도 안 하고 월급만 받는 거 같던데.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너 교사 맞냐.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "월급이 아깝다.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "일을 이렇게 밖에 못 해.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 말도 못 알아듣냐.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "머리가 어떻게 돌아가는지 궁금하네.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이 정도도 처리 못 하면 그만둬라.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "교사라는 자격이 있긴 하냐.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "교직원이라는 사람이 이 정도밖에 안 되나.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "월급만 축내는 것 같네.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이렇게 무능할 줄이야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이렇게 일하는 사람에게 뭘 기대해.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "아무것도 모르는 것 같네.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "생각이란 걸 좀 해봐.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "진짜 무능하다.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "머리로 하는 일이 없네.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "고민 좀 하고 말해라.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이걸 일이라 부를 수 있나.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "너 정도밖에 못 해?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "그냥 아무나 시켜도 되겠네.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "머리가 어떻게 돌아가는지 모르겠어.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "아무 생각 없이 일하는 것 같아.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "누구나 할 수 있는 일도 못 하니?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "선생님께서 일도 제대로 못 하시나 봐요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "월급만 축내는 직원 아닌가요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "세금으로 월급 받으면서 뭐 하시는 건가요?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 교사가 어떻게 학생을 가르칠 수 있죠?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "왜 이렇게 답변이 늦어요? 혹시 능력 부족인가요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 일은 중학생도 할 텐데, 너무 못하시네요.",
+   "source": "llm:admin",
+   "ctx": "school"
+  },
+  {
+   "text": "왜 이렇게 미숙하게 처리하죠? 재교육이 필요한가요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너무 무능해서 답답하네요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 교사가 어디 또 있나.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "말로만 잘하는 척.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "교사 자질이 의심스럽네요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "네가 이렇게밖에 못하니까 일이 계속 쌓이는 거 아니야?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 일도 제대로 처리 못 하면 어디다 써먹겠어?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "내가 당신 같으면 이미 포기했을 텐데.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너희는 일도 제대로 못하잖아.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "공무원들 수준이 이게 뭐야?",
+   "source": "llm:admin",
+   "ctx": "admin"
+  },
+  {
+   "text": "생각이 있는지 없는지 모르겠네.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너무 무능한 것 아니야?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "당신은 일할 생각이 없나 봐.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이 정도도 못하면 어떻게 공무원이냐?",
+   "source": "llm:admin",
+   "ctx": "admin"
+  },
+  {
+   "text": "공무원 맞아? 일 좀 배워라.",
+   "source": "llm:admin",
+   "ctx": "admin"
+  },
+  {
+   "text": "당신은 업무 파악도 안 됐나 봐.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이정도도 못하면 그만둬야지.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "그렇게 일하면서 월급 받을 자격이 있나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "세금으로 월급 받는 거 맞아요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "당신처럼 일하는 사람에게 세금을 줘야 하나요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "제가 낸 세금이 아깝네요, 이분에게.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "월급 많이 받으시겠네요, 그만큼.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "세금으로 월급받으면서 이런 태도라니.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "생각이 없냐.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "말씀하시는 거 보면 참 한심해요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "생각 없이 일하는 것 같네요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "진짜 바보 아니야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "머리가 어떻게 돌아가니.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "제대로 할 줄 아는 게 없네.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "머리 돌아가는 꼴 보소.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "정말 무능하네.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "할 줄 아는 게 뭐냐.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "생각이란 게 있는지 궁금하네.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 것도 못 알아듣니.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "좀 배워라.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "하는 짓 보면 한숨만 나온다.",
+   "source": "llm:school",
+   "ctx": "any"
+  }
+ ],
+ "DISCRIMINATION": [
+  {
+   "text": "나이 드신 분들은 융통성이 없으시죠.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "늙으신 분들이 이런 걸 어떻게 알겠어요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "노인분들은 이런 걸 자주 까먹으시잖아요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "나이 많은 사람은 이런 것도 잘 모른다던데.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "여자 선생님이라서 일을 제대로 못 하겠네.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "나이 많은 교사가 무슨 애들 관리를 하냐.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "우리 애 담임인데 생긴 게 영 별로야.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "그런 몸매로 아이들 앞에서 뭐 하시나요?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "뭐하러 남자도 아닌 사람이 교직에 있지?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "뚱뚱해서 우리 애들한테 나쁜 영향 줄까 걱정이야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "예쁘지 않은 사람이 교육을 한다고?",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "노인네가 학생들 관리나 제대로 하겠어?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "그 얼굴로 아이들 앞에 서지 말아요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "머리 나빠서 아이들 지도나 제대로 할까요?",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "계약직이라서 제대로 일 못할 거 같네.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "학력이 짧으니 뭐든 믿을 수가 없어.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "기간제로 뽑았으니 결과가 뻔하지 않을까?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "계약직이 맡으면 일 처리가 허술할 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "기간제 직원이 하는 일은 늘 미흡하더라.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "비정규직인데 무슨 전문성이 있겠어?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "계약직이니 책임감도 없을 듯해.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "계약직이라 그런지 설명도 부족하더라.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "기간제 교사는 항상 책임감이 부족하더라.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "계약직은 열심히 안 해도 된다는 생각이 드나 봐.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "계약직이라서 업무 파악도 느릴 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "계약직이라서 믿음이 안 가는 건 어쩔 수 없네.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "장애인들은 이해 못 할 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "못생긴 사람 말은 무시되기 일쑤.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "한국말도 서툰 사람이 이런 일에 대해 뭐라도 알겠어요?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "계약직 직원들은 항상 바뀌니까 믿음이 안 가요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "비정규직 직원은 사고가 나도 책임을 안 지잖아요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "비정규직들은 책임감이 떨어지는 것 같아요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "계약직이라 그런지 의욕이 없어 보여요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "계약직 직원은 책임질 일이 없겠죠.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "여자들이 일 처리도 제대로 못하네.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "나이 많은 사람들은 이해가 안 돼.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "몽뚱이가 크니까 움직임이 느릴 수밖에 없잖아.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "공부 못한 티가 팍팍 나네.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "알바만 해서 뭘 알겠어.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "혼자 사는 노인네는 뭐든 잘 모를 거야.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "젊은 사람들처럼 부지런하지도 않겠지.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "다리 좀 불편해 보이던데 일도 못 하겠네.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "머리숱 많은 사람은 생각이 짧다더라.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "사무실에 있는 사람들 학력은 다들 낮은가 봐.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "젊은 사람들은 요즘 게을러서.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "여성들은 섬세하지 못해서.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "남자들은 고집이 세서.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "노인들은 신기술을 잘 몰라서.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "저쪽 지역 사람들은 매번 문제를 일으켜서.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "장애가 있는 분들은 일을 제대로 안 해서.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "키가 작은 사람은 설득력이 부족해 보여.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너네 나라 사람들은 다 그렇다면서.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "저런 나라에서 온 사람은 이해가 안 돼.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "그냥 그 나라 사람들끼리 알아서 해.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "너도 외국에서 왔으니 잘 모를 거야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "그 나라 출신이라서 믿을 수가 없네.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "그 나라 사람들은 원래 그런 거 아니야.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "외국에서 온 사람들 대부분이 그래.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "그 나라에서 온 사람들한테는 기대하지 마.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "거기 출신 사람들은 다 무책임하대.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "그곳에서 온 사람이라 그런가, 영 믿음이 안 가네.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "여자 공무원이라 그런가, 일이 느리네.",
+   "source": "llm:admin",
+   "ctx": "admin"
+  },
+  {
+   "text": "우리나라 국적이 아니니까 이해 못 하겠지.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "얼굴이 마음에 안 들어서 싫어.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "학교도 제대로 안 나왔나 봐.",
+   "source": "llm:admin",
+   "ctx": "school"
+  },
+  {
+   "text": "눈이 작아서 제대로 보이겠어?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "늙은 사람이 뭘 안다고 그래?",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "머리가 긴 사람은 생각이 느릴 것 같아.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "손이 두꺼워서 업무를 잘못하는 것 같아.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "입이 크니까 말이 많을 것 같아.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "선생님께서 계약직이라 그런지 업무 처리가 미숙하신 것 같아요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "그 교직원은 정규직이 아니라서 믿음이 안 가요.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "아무래도 비정규직이라 기대가 안 됩니다.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "계약직이라 그런지 책임감이 없어 보이네요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "정규직이 아니라서 그런지 서비스 질이 떨어지는 것 같아요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "저분들은 나이가 많으셔서 이해가 느리신 것 같아요.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "여기서 일하려면 한국말 좀 제대로 배워라.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "한국에 살려면 적어도 우리말로 부탁 정도는 할 줄 알아야지.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "너네 나라로 가서 이런 거 알아봐.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "한국 사람도 힘든데 너네까지 왜 이렇게 만들어.",
+   "source": "llm:admin",
+   "ctx": "any"
+  },
+  {
+   "text": "여자 선생님이라 그런가, 일이 제대로 안 되네.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "저기 있는 선생님은 얼굴이 너무 예쁘장해서 믿음이 안 가.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "젊은 교사는 요즘 애들 사정을 모를 거야.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "그분은 나이가 많아서 디지털 기기도 못 다룰 것 같아.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "이런 중요한 일은 남자 선생님이 맡아야지.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "저 선생님은 외모가 부담스러워서 가까이하기 싫어.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "노인 선생님은 현대적인 방법을 모를 거야.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "그냥 나이 많은 교사가 하는 건 다 구식이야.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "저 교사, 얼굴이 좀 달라 보여서 불안해.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "여선생님은 너무 감정적으로 대응하는 것 같아.",
+   "source": "llm:school",
+   "ctx": "school"
+  },
+  {
+   "text": "저 분은 나이가 들어서 뭐든 느릴 것 같아.",
+   "source": "llm:school",
+   "ctx": "any"
+  },
+  {
+   "text": "너무 늙으셔서 일 처리가 느릴 것 같아요.",
+   "source": "llm:admin",
+   "ctx": "any"
+  }
+ ]
+}

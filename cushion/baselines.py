@@ -77,10 +77,25 @@ def output_schema() -> dict:
     }
 
 
-def claude_tasks(rows: list[dict]) -> list[LLMTask]:
+def instructed_system() -> str:
+    """파인튜닝 없이 지시만 할 때의 시스템 프롬프트 (라벨·강도 설명 포함)."""
     labels = ", ".join(f"{t['id']}({t['name']})" for t in config.taxonomy()["toxicity"])
-    system = (f"{SFT_SYSTEM}\n위험 유형(risk_labels)은 다음 중에서 고르세요: {labels}. "
-              "강도(intensity)는 0 정중 / 1 정당한 분노 / 2 무례 / 3 욕설·모욕 / 4 협박·성희롱·스토킹.")
+    return (f"{SFT_SYSTEM}\n위험 유형(risk_labels)은 다음 중에서 고르세요: {labels}. "
+            "강도(intensity)는 0 정중 / 1 정당한 분노 / 2 무례 / 3 욕설·모욕 / 4 협박·성희롱·스토킹.")
+
+
+def zero_shot_system() -> str:
+    """학습 전 오픈 모델용: 구조화 출력 기능이 없으므로 JSON 모양을 글로 알려 준다."""
+    types = "/".join(config.request_types())
+    shape = ('{"cleaned": "정중하게 바꾼 민원 전체", "requirements": {"requests": [{"type": "' + types +
+             ' 중 하나", "target": "대상", "detail": "요구 내용"}], "facts": ["사실관계"], '
+             '"deadline": "기한(없으면 빈 문자열)", "location": "장소(없으면 빈 문자열)"}, '
+             '"risk_labels": ["위험 유형 ID"], "intensity": 0}')
+    return f"{instructed_system()}\n다른 설명 없이 아래 모양의 JSON 하나만 답하세요.\n{shape}"
+
+
+def claude_tasks(rows: list[dict]) -> list[LLMTask]:
+    system = instructed_system()
     schema = output_schema()
     return [LLMTask(custom_id=f"b-{r['id']}"[:64], kind="clean", system=system, user=r["text"], schema=schema,
                     effort=config.synth()["llm"]["tone_effort"], meta={"id": r["id"]}) for r in rows]

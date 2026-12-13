@@ -29,6 +29,7 @@ from urllib.request import Request, urlopen
 from . import config
 from .baselines import output_schema, predict_rule
 from .dataset import SFT_SYSTEM
+from .gender_rule import is_gender_hate
 from .evaluate import containment, parse_prediction
 from .textutil import insertion_points
 
@@ -39,12 +40,17 @@ PRECOMPUTED = config.ROOT / "demo" / "precomputed.json"
 
 HIGH_DROP = {"INSULT", "DISCRIMINATION", "THREAT", "INTIMIDATION", "PRIVACY", "SEXUAL"}
 DANGER = {"THREAT", "INTIMIDATION", "PRIVACY", "SEXUAL"}
-CLASSIFIER_DIR = Path(os.environ.get("CUSHION_CLASSIFIER_DIR", config.ROOT / "outputs" / "classifier"))
+# 최종 분류기 = large2 (roberta-large, 차별 기준값 0.80, AI Hub 미사용). 없으면 처음 분류기(outputs/classifier)를 쓴다
+_FINAL_CLS = config.ROOT / "outputs" / "classifier_large2"
+CLASSIFIER_DIR = Path(os.environ.get("CUSHION_CLASSIFIER_DIR",
+                                     _FINAL_CLS if _FINAL_CLS.exists() else config.ROOT / "outputs" / "classifier"))
 # 안전장치 v2 (실험용, 기본 꺼짐 — 발표 데모는 그대로): CUSHION_GUARD_V2=1 이면
 #  ① 원문 대조: 정화문 문장이 위험 판정을 받아도, 가장 비슷한 원문 문장(겹침 0.3 미만이면 원문 전체)이 위험하지 않으면 지우지 않는다
 #  ② 요구 보호: 요구 카드의 목표가 든 문장은 지우지 않고 '확인 필요'로 표시한다
 #  ③ 반말 규칙: 분류기가 무례로 보지 않아도, 문장 끝이 반말이면 규칙으로 존댓말로 고친다
 GUARD_V2 = os.environ.get("CUSHION_GUARD_V2") == "1"
+# 성별 비하어 사전 규칙 (실험용, 기본 꺼짐): CUSHION_GENDER_RULE=1 이면 분류기가 놓쳐도 사전의 비하어가 든 문장은 차별로 본다
+GENDER_RULE = os.environ.get("CUSHION_GENDER_RULE") == "1"
 SOURCE_MATCH_TH = 0.3
 REQ_PROTECT_TH = 0.5   # 요구 카드 목표의 글자 2개 묶음 중 이 비율 이상이 문장에 있으면 요구가 든 문장으로 본다 (데모 가로등 사례로 0.6→0.5)
 
@@ -456,13 +462,18 @@ class Analyzer:
         2) 반말이 남은 문장은 규칙으로 존댓말로 바꾼다
         3) 원문과 거의 겹치지 않는 긴 문장은 '표현이 많이 달라짐'으로 표시해 담당자가 대조하게 한다.
            주의: 강도 2~4 는 입력 자체가 말투를 바꾼 글이라 정답 정화문도 44%가 이 표시에 걸린다
-           (scripts/guard_eval.py) → '지어낸 문장 판정'이 아니라 '확인 권장' 표시로만 쓴다."""
+           → '지어낸 문장 판정'이 아니라 '확인 권장' 표시로만 쓴다."""
         sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", out["cleaned"]) if s.strip()]
         labs = self.overlay.clf.labels(sents) if (self.overlay and sents) else [[] for _ in sents]
+        if GENDER_RULE:
+            labs = [list(ls) + ["DISCRIMINATION"] if is_gender_hate(s) and "DISCRIMINATION" not in ls else ls
+                    for s, ls in zip(sents, labs)]
         drop = HIGH_DROP | {"PROFANITY"}
         if GUARD_V2:
             osents = [text[a:b].strip() for a, b in _sentences(text)]
             obad = [set(l) & drop for l in self.overlay.clf.labels(osents)] if (self.overlay and osents) else []
+            if GENDER_RULE:
+                obad = [b | ({"DISCRIMINATION"} if is_gender_hate(o) else set()) for b, o in zip(obad, osents)]
             reqs = [q.get("target", "") for q in ((out.get("requirements") or {}).get("requests") or []) if isinstance(q, dict)]
         kept, removed, softened = [], [], 0
         out.setdefault("guard_flagged", [])

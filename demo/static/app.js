@@ -12,6 +12,15 @@ const LABEL_COLORS = {
   RUDE: "#868e96", PROFANITY: "#e67700", INSULT: "#d9480f", DISCRIMINATION: "#7048e8",
   THREAT: "#e03131", INTIMIDATION: "#9c36b5", PRIVACY: "#1c7ed6", SEXUAL: "#c2255c",
 };
+// 신고서에 적는 "해당할 수 있는 법" (판단은 기관 법무·수사기관 몫, 데모는 후보만 보여 줌)
+const REPORT_MIN_LEVEL = 4;
+const LAWS = {
+  THREAT: ["형법 제283조 (협박)", "형법 제136조 (공무집행방해: 직무 중인 공무원에게 협박한 경우)"],
+  INTIMIDATION: ["형법 제136조 (공무집행방해: 협박이 함께 있는 경우)"],
+  PRIVACY: ["스토킹범죄의 처벌 등에 관한 법률 제18조 (반복된 경우)",
+    "정보통신망법 제44조의7·제74조 (공포심·불안감을 주는 글을 반복해 보낸 경우)"],
+  SEXUAL: ["성폭력범죄의 처벌 등에 관한 특례법 제13조 (통신매체이용음란)"],
+};
 let labelNames = {};
 let examples = [];
 let currentMeta = null;
@@ -207,6 +216,10 @@ function render(r, meta) {
     <div class="banner" style="--lvc:var(--lv${lv})">
       <span class="level">강도 ${lv} · ${esc(L.name)}</span>
       <span class="msg">${esc(L.msg)}</span>
+      <span class="banner-actions">
+        <button type="button" class="ghost" id="correct">판정 정정</button>
+        ${lv >= REPORT_MIN_LEVEL ? `<button type="button" class="report-btn" id="report">신고하기</button>` : ""}
+      </span>
       <div class="meter" aria-hidden="true">${LEVELS.map((_, i) => `<span class="${i <= lv ? "on" : ""}"></span>`).join("")}</div>
       <div class="meter-labels" aria-hidden="true">${LEVELS.map((x) => `<span>${esc(x.name)}</span>`).join("")}</div>
       ${r.labels.length ? `<div class="chips">${r.labels.map((l) => chip(l.id)).join("")}</div>` : ""}
@@ -272,7 +285,6 @@ function render(r, meta) {
 
       <article class="card compare-card">
         <header><h3>단순 욕설 필터였다면?</h3></header>
-        <p class="compare-text">${esc(fc.cleaned || "")}</p>
         <div class="stats">
           <div class="stat ${fc.missed_threats ? "bad" : ""}"><b>${fc.missed_threats ?? 0}</b><span>그대로 남는 위협·모욕 표현</span></div>
           <div class="stat ${fc.lost_requests ? "bad" : ""}"><b>${fc.lost_requests ?? 0}</b><span>함께 지워지는 요구사항</span></div>
@@ -287,6 +299,9 @@ function render(r, meta) {
     ev.currentTarget.textContent = hidden ? "원문 보기" : "원문 가리기";
   });
   $("#save").addEventListener("click", saveEvidence);
+  const rep = document.getElementById("report");
+  if (rep) rep.addEventListener("click", openReport);
+  $("#correct").addEventListener("click", openCorrection);
   const relive = document.getElementById("relive");
   if (relive) relive.addEventListener("click", () => analyze(r.original, meta, true));
 }
@@ -314,6 +329,225 @@ function saveEvidence() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+// 신고하기: 원문 증거·위험 문장·해당할 수 있는 법을 묶은 신고서 초안 (실제 기관 전송은 하지 않음)
+function reportText(r, when) {
+  const flagged = r.spans.map((s) => `- [${labelNames[s.label] || s.label}] "${r.original.slice(s.start, s.end)}"`);
+  const laws = [...new Set(r.labels.flatMap((l) => LAWS[l.id] || []))];
+  return [
+    "악성 민원 신고서 (초안)",
+    "",
+    `작성 시각: ${when.toLocaleString("ko-KR")}`,
+    `접수 경로: ${currentMeta?.channel || "직접 입력"}${currentMeta?.title ? ` · ${currentMeta.title}` : ""}`,
+    `강도: ${r.intensity} (${LEVELS[Math.min(4, r.intensity)].name}) · 위험 유형: ${r.labels.map((l) => l.name).join(", ") || "-"}`,
+    "",
+    "문제가 된 문장",
+    ...(flagged.length ? flagged : ["- (표시된 문장 없음)"]),
+    "",
+    "해당할 수 있는 법 (최종 판단은 기관 법무 담당·수사기관)",
+    ...(laws.length ? laws.map((x) => `- ${x}`) : ["- 사안별 검토 필요"]),
+    "",
+    "민원 원문 (수정하지 않은 증거)",
+    r.original,
+    "",
+    "요구사항 (민원 처리는 별도로 계속)",
+    ...((r.requirements?.requests || []).map((q) => `- ${q.type}: ${q.target}${q.detail && q.detail !== q.target ? ` (${q.detail})` : ""}`)),
+  ].join("\n");
+}
+
+function openReport() {
+  if (!lastResult) return;
+  const when = new Date();
+  const body = reportText(lastResult, when);
+  let dlg = document.getElementById("reportDlg");
+  if (!dlg) {
+    dlg = document.createElement("dialog");
+    dlg.id = "reportDlg";
+    dlg.className = "report-dlg";
+    document.body.appendChild(dlg);
+  }
+  dlg.innerHTML = `
+    <header><h3>신고서 초안</h3><button type="button" class="ghost" data-close>닫기</button></header>
+    <p class="report-note">생명·신체에 대한 위험이 급박하면 바로 <b>112</b>에 신고하세요.
+      그 밖에는 이 신고서를 관리자(기관 법무·감사 담당)에게 넘겨 기관 차원의 고발 여부를 정합니다.</p>
+    <pre class="report-body">${esc(body)}</pre>
+    <footer>
+      <span class="muted" id="reportState">아직 보내지 않았습니다 (데모는 실제 기관에 전송하지 않음)</span>
+      <button type="button" class="ghost" id="reportSave">신고서 저장</button>
+      <button type="button" class="report-btn" id="reportSend">관리자에게 신고 요청</button>
+    </footer>`;
+  dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
+  dlg.querySelector("#reportSave").addEventListener("click", () => {
+    const stamp = when.toISOString().replace(/[-:]/g, "").slice(0, 13);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([body], { type: "text/plain;charset=utf-8" }));
+    a.download = `악성민원_신고서_${stamp}.txt`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  dlg.querySelector("#reportSend").addEventListener("click", async (ev) => {
+    const btn = ev.currentTarget;
+    const r = lastResult;
+    btn.disabled = true;
+    try {
+      const res = await fetchJSON("/api/report", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          channel: currentMeta?.channel || "직접 입력",
+          title: currentMeta?.title || "",
+          intensity: r.intensity,
+          labels: r.labels.map((l) => l.name),
+          flagged: r.spans.map((s) => ({ label: labelNames[s.label] || s.label, text: r.original.slice(s.start, s.end) })),
+          laws: [...new Set(r.labels.flatMap((l) => LAWS[l.id] || []))],
+          original: r.original,
+          body,
+        }),
+      });
+      btn.textContent = "신고 요청됨";
+      dlg.querySelector("#reportState").textContent =
+        `${new Date().toLocaleTimeString("ko-KR")} 신고 ${res.no}번으로 저장했습니다 (실제 기관 전송은 하지 않음)`;
+      const b = document.getElementById("report");
+      if (b) { b.textContent = "신고 요청됨"; b.disabled = true; }
+      setReportCount(res.total);
+    } catch (e) {
+      dlg.querySelector("#reportState").textContent = `저장 실패: ${e.message}`;
+      btn.disabled = false;
+    }
+  });
+  dlg.showModal();
+}
+
+// 신고 목록: 지금까지 '관리자에게 신고 요청'한 신고서를 한눈에
+function setReportCount(n) {
+  $("#reportList").textContent = n ? `신고 목록 ${n}` : "신고 목록";
+}
+
+async function openReportList() {
+  let rows = [];
+  let err = "";
+  try { rows = await fetchJSON("/api/reports"); } catch (e) { err = e.message; }
+  setReportCount(rows.length);
+  let dlg = document.getElementById("reportListDlg");
+  if (!dlg) {
+    dlg = document.createElement("dialog");
+    dlg.id = "reportListDlg";
+    dlg.className = "report-dlg list-dlg";
+    document.body.appendChild(dlg);
+  }
+  const when = (s) => new Date(s).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  dlg.innerHTML = `
+    <header><h3>신고 목록</h3><span class="muted">${rows.length}건 · 최근 순</span>
+      <button type="button" class="ghost" data-close>닫기</button></header>
+    <div class="list-body">
+      ${err ? `<p class="error">목록을 불러오지 못했습니다: ${esc(err)}</p>` : ""}
+      ${!err && !rows.length ? '<p class="muted">아직 신고한 민원이 없습니다. 강도 4 민원의 \'신고하기\'에서 신고 요청을 하면 여기에 모입니다.</p>' : ""}
+      ${rows.map((x) => `
+        <details class="rep-item">
+          <summary>
+            <span class="rep-no">${x.no}</span>
+            <span class="rep-main">
+              <b>${esc(x.title || x.channel || "직접 입력")}</b>
+              <span class="muted">${esc(x.channel || "")} · ${when(x.saved_at)}</span>
+              <span class="rep-flag">${(x.flagged || []).slice(0, 2).map((f) => `“${esc(f.text)}”`).join(" ")}</span>
+            </span>
+            <span class="rep-side">
+              <span class="rep-lv">강도 ${x.intensity}</span>
+              <span class="rep-labels">${esc((x.labels || []).join(" · "))}</span>
+              <span class="rep-status">${esc(x.status || "신고 요청")}</span>
+            </span>
+          </summary>
+          <pre class="report-body">${esc(x.body || "")}</pre>
+        </details>`).join("")}
+    </div>`;
+  dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
+  dlg.showModal();
+}
+$("#reportList").addEventListener("click", openReportList);
+fetchJSON("/api/reports").then((rows) => setReportCount(rows.length)).catch(() => {});
+
+// 판정 정정: 문장마다 모델 판정을 담당자가 고쳐 저장 → 분류기를 다시 학습할 정답 후보로 모임
+function splitSentences(text) {
+  const out = [];
+  const re = /[^.!?。…\n]+[.!?。…]*[\s]*/g;
+  let m;
+  while ((m = re.exec(text))) {
+    if (m[0].trim()) out.push({ text: m[0].trim(), start: m.index, end: m.index + m[0].length });
+  }
+  return out;
+}
+
+function openCorrection() {
+  if (!lastResult) return;
+  const r = lastResult;
+  const sents = splitSentences(r.original).map((s) => ({
+    ...s,
+    predicted: [...new Set(r.spans.filter((sp) => sp.start < s.end && sp.end > s.start).map((sp) => sp.label))],
+  }));
+  const ids = Object.keys(labelNames);
+  const opts = (sel) => [`<option value="">정상 (문제 없음)</option>`,
+    ...ids.map((id) => `<option value="${esc(id)}" ${sel === id ? "selected" : ""}>${esc(labelNames[id])}</option>`)].join("");
+  const lv = Math.max(0, Math.min(4, r.intensity));
+  let dlg = document.getElementById("correctDlg");
+  if (!dlg) {
+    dlg = document.createElement("dialog");
+    dlg.id = "correctDlg";
+    dlg.className = "report-dlg correct-dlg";
+    document.body.appendChild(dlg);
+  }
+  dlg.innerHTML = `
+    <header><h3>판정 정정</h3><button type="button" class="ghost" data-close>닫기</button></header>
+    <p class="correct-note">모델 판정이 틀린 문장만 고치세요. 고친 내용은 이 노트북에 모였다가 분류기를 다시 학습할 때 정답 후보로 씁니다.</p>
+    <div class="correct-body">
+      <label class="correct-lv">전체 강도
+        <select id="cLevel">${LEVELS.map((x, i) => `<option value="${i}" ${i === lv ? "selected" : ""}>${i} · ${esc(x.name)}</option>`).join("")}</select>
+        <span class="muted">모델 판정: ${lv} · ${esc(LEVELS[lv].name)}</span>
+      </label>
+      <table class="correct-table">
+        <thead><tr><th>문장</th><th>모델 판정</th><th>바른 판정</th></tr></thead>
+        <tbody>${sents.map((s, i) => `<tr>
+          <td>${esc(s.text)}</td>
+          <td>${s.predicted.length ? s.predicted.map(chip).join("") : '<span class="muted">정상</span>'}</td>
+          <td><select data-i="${i}">${opts(s.predicted[0] || "")}</select></td></tr>`).join("")}</tbody>
+      </table>
+      <label class="correct-memo">메모 (선택)<textarea id="cNote" rows="2" placeholder="예: 요구를 말한 문장인데 사생활로 걸림"></textarea></label>
+    </div>
+    <footer>
+      <span class="muted" id="cState">아직 저장하지 않았습니다</span>
+      <button type="button" class="primary" id="cSave">정정 저장</button>
+    </footer>`;
+  dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
+  dlg.querySelector("#cSave").addEventListener("click", async (ev) => {
+    const btn = ev.currentTarget;
+    const body = {
+      channel: currentMeta?.channel || "직접 입력",
+      engine: r.backend_title,
+      original: r.original,
+      predicted_intensity: lv,
+      corrected_intensity: Number(dlg.querySelector("#cLevel").value),
+      sentences: sents.map((s, i) => {
+        const v = dlg.querySelector(`select[data-i="${i}"]`).value;
+        // 한 문장에 유형이 여러 개면, 바꾸지 않은 경우 원래 판정을 그대로 둔다
+        const corrected = v === (s.predicted[0] || "") ? s.predicted : (v ? [v] : []);
+        return { text: s.text, predicted: s.predicted, corrected };
+      }),
+      note: dlg.querySelector("#cNote").value.trim(),
+    };
+    btn.disabled = true;
+    try {
+      const res = await fetchJSON("/api/feedback", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+      });
+      dlg.querySelector("#cState").textContent = res.changed
+        ? `저장했습니다 · 지금까지 모인 정정 ${res.saved}건`
+        : `바뀐 판정 없이 '맞음'으로 저장했습니다 · 모인 기록 ${res.saved}건`;
+      btn.textContent = "저장됨";
+    } catch (e) {
+      dlg.querySelector("#cState").textContent = `저장 실패: ${e.message}`;
+      btn.disabled = false;
+    }
+  });
+  dlg.showModal();
+}
+
 // 입력창·음성·크게 보기
 function runInput() {
   const text = $("#input").value.trim();
@@ -335,6 +569,24 @@ function toggleBig(force) {
   store("cushion-big", on ? "1" : "0");
 }
 $("#bigMode").addEventListener("click", () => toggleBig());
+
+// 다크 모드: 버튼으로 바꾸면 저장해 두고, 고른 적이 없으면 컴퓨터 설정(밝게/어둡게)을 따른다
+function isDark() {
+  const t = document.documentElement.dataset.theme;
+  return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function showTheme() {
+  const dark = isDark();
+  $("#themeMode").setAttribute("aria-pressed", String(dark));
+  $("#themeMode").textContent = dark ? "밝은 모드" : "다크 모드";
+}
+$("#themeMode").addEventListener("click", () => {
+  const next = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  store("cushion-theme", next);
+  showTheme();
+});
+showTheme();
 
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (Speech) {

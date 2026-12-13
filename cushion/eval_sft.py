@@ -64,12 +64,19 @@ def worker(a) -> None:
         gen = lambda batch: [{"id": x["id"], "output": json.dumps({"cleaned": x["messages"][1]["content"]},
                                                                    ensure_ascii=False)} for x in batch]
     else:
-        from peft import PeftModel
-
         from .train_sft import generate, load_model
 
         base, tok, *_ = load_model(cfg)
-        model = PeftModel.from_pretrained(base, a.adapter)
+        if a.adapter == "none":   # 학습 전 모델: 어댑터 없이 지시만 (JSON 모양은 시스템 프롬프트로 알려 줌)
+            from .baselines import zero_shot_system
+
+            model, system = base, zero_shot_system()
+            examples = [{**x, "messages": [{"role": "system", "content": system}] + x["messages"][1:]}
+                        for x in examples]
+        else:
+            from peft import PeftModel
+
+            model = PeftModel.from_pretrained(base, a.adapter)
         gen = lambda batch: generate(model, tok, batch, cfg)
     t0 = time.time()
     for i in range(0, len(examples), cfg.gen_batch_size):
@@ -262,7 +269,7 @@ def main() -> None:
         if name == "score":
             sp.add_argument("--pred", required=True, nargs="+")
             continue
-        sp.add_argument("--adapter", required=True)
+        sp.add_argument("--adapter", required=True, help="LoRA 어댑터 폴더, 또는 none (학습 전 모델에 지시만)")
         sp.add_argument("--model", default="Qwen/Qwen2.5-3B-Instruct")
         sp.add_argument("--main-dir", default=str(config.DATA_DIR / "train"))
         sp.add_argument("--batch", type=int, default=16)

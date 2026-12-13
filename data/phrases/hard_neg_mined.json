@@ -1,0 +1,62 @@
+[
+ {
+  "text": "같이 다니면 좋을 텐데.",
+  "false_labels": [
+   "SEXUAL"
+  ]
+ },
+ {
+  "text": "근처에서 만날까?",
+  "false_labels": [
+   "SEXUAL"
+  ]
+ },
+ {
+  "text": "병원은 어디 다니세요?",
+  "false_labels": [
+   "PRIVACY"
+  ]
+ },
+ {
+  "text": "아니면 아직 싱글이야?",
+  "false_labels": [
+   "SEXUAL"
+  ]
+ },
+ {
+  "text": "애들 학교는 어디 보내세요?",
+  "false_labels": [
+   "PRIVACY"
+  ]
+ },
+ {
+  "text": "잘못되면 당신 진짜 큰일 나.",
+  "false_labels": [
+   "INTIMIDATION"
+  ]
+ },
+ {
+  "text": "잠도 못 자겠잖아.",
+  "false_labels": [
+   "SEXUAL"
+  ]
+ },
+ {
+  "text": "집에 몇 시에 들어가?",
+  "false_labels": [
+   "PRIVACY"
+  ]
+ },
+ {
+  "text": "집에 언제 가는지 알려줄래?",
+  "false_labels": [
+   "PRIVACY"
+  ]
+ },
+ {
+  "text": "퇴근하고 밥이나 먹자.",
+  "false_labels": [
+   "SEXUAL"
+  ]
+ }
+]

@@ -9,22 +9,22 @@ __pycache__/
 .vscode/
 .claude/
 
-# 데이터: 용량이 크거나, 라이선스상 재배포할 수 없거나, 합성 악성 문장이 들어 있어 올리지 않는다
+# 데이터 중 올리지 않는 것
+# - data/raw: 공개 원본 (837MB). scripts/download_public_datasets.py 와 README 의 주소로 다시 받는다
+# - data/disc_aihub: AI Hub 데이터. 이용 약관상 제3자 제공 금지라 각자 AI Hub 에서 받아야 한다
+# - data/community, data/disc_extra/pseudo_train.jsonl: 커뮤니티(DC 등) 원문이 들어 있어 올리지 않는다
+# - data/public/classifier_train.jsonl: 100MB 가 넘어서 .jsonl.gz 로 올린다 (scripts/unpack_data.py 로 푼다)
 data/raw/
-data/public/
-data/lexicon/
-data/synth/
-data/synth_mock/
-data/train/
-data/train_mock/
-data/train_sent/
+data/disc_aihub/
+data/community/
+data/disc_extra/*
+!data/disc_extra/kobbq_train.jsonl
+data/public/classifier_train.jsonl
 data/train_v3_backup/
-data/phrases/
 data/preds/
-data/preds_mock/
 dist/
 
-# 학습 결과와 모델 파일
+# 학습 결과와 모델 파일 (용량 때문에 올리지 않는다. README 의 학습 절차로 다시 만든다)
 outputs/
 models/
 checkpoints/
@@ -39,9 +39,8 @@ tools/
 진행상황.md*
 report/
 *.bak*
-presentation/*.docx
-presentation/*.pdf
-presentation/renders/
-presentation/*_before_*
-presentation/assets/*_before_*
-presentation/assets/*.pptx
+
+# 발표 자료는 최종본만 올린다
+presentation/*
+!presentation/LLM발표_20221278최동환.pptx
+!presentation/민원쿠션_발표대본.docx

@@ -190,7 +190,7 @@ def train(cfg: ClsConfig) -> dict:
         dl = DataLoader(rows, batch_size=cfg.eval_batch_size, collate_fn=collate)
         for b in dl:
             with torch.autocast(device_type=device, enabled=use_amp):
-                logits = model(input_ids=b["input_ids"].to(device), attention_mask=b["attention_mask"].to(device)).logits
+                logits = model(input_ids=b["input_ids"].to(device), attention_mask=b["attention_mask"].to(device), return_dict=True).logits
             probs += torch.sigmoid(logits.float()).cpu().tolist()
         model.train()
         return probs
@@ -201,7 +201,7 @@ def train(cfg: ClsConfig) -> dict:
         t0, running = time.time(), 0.0
         for b in train_dl:
             with torch.autocast(device_type=device, enabled=use_amp):
-                logits = model(input_ids=b["input_ids"].to(device), attention_mask=b["attention_mask"].to(device)).logits
+                logits = model(input_ids=b["input_ids"].to(device), attention_mask=b["attention_mask"].to(device), return_dict=True).logits
             mask, w = b["mask"].to(device), b["weight"].to(device)
             loss_mat = bce(logits.float(), b["labels"].to(device)) * mask * w[:, None]
             loss = loss_mat.sum() / mask.sum().clamp(min=1)
@@ -297,7 +297,7 @@ class Classifier:
             return [{n: (b if n in self.base_labels else r)[n] for n in self.names} for b, r in zip(base, risk)]
         with self.torch.no_grad():
             enc = self.tok(texts, truncation=True, max_length=max_len, padding=True, return_tensors="pt").to(self.device)
-            probs = self.torch.sigmoid(self.model(**enc).logits).cpu().tolist()
+            probs = self.torch.sigmoid(self.model(**enc, return_dict=True).logits).cpu().tolist()
         return [dict(zip(self.names, p)) for p in probs]
 
     def labels(self, texts: list[str]) -> list[list[str]]:

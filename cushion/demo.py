@@ -14,6 +14,7 @@ import atexit
 import json
 import os
 import subprocess
+import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -30,6 +31,48 @@ STATIC = (config.ROOT / "demo" / "static").resolve()
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
          ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".json": "application/json; charset=utf-8"}
 MAX_CHARS = 3000
+# 담당자가 고친 판정 (나중에 분류기를 다시 학습할 정답 후보). 원문이 들어 있으므로 outputs/ 아래(깃 제외)에만 둔다.
+FEEDBACK = config.ROOT / "outputs" / "feedback" / "corrections.jsonl"
+_feedback_lock = threading.Lock()
+# 담당자가 '관리자에게 신고 요청'을 누른 신고서 (원문이 들어 있으므로 역시 outputs/ 아래에만)
+REPORTS = config.ROOT / "outputs" / "reports" / "reports.jsonl"
+
+
+def save_feedback(rec: dict) -> int:
+    """정정 한 건을 덧붙이고 지금까지 모인 건수를 돌려준다."""
+    rec = {"saved_at": time.strftime("%Y-%m-%dT%H:%M:%S"), **rec}
+    FEEDBACK.parent.mkdir(parents=True, exist_ok=True)
+    with _feedback_lock:
+        with FEEDBACK.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        with FEEDBACK.open(encoding="utf-8") as f:
+            return sum(1 for line in f if line.strip())
+
+
+def load_reports() -> list[dict]:
+    """저장된 신고를 최근 것부터 돌려준다."""
+    if not REPORTS.exists():
+        return []
+    rows = []
+    with REPORTS.open(encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                try:
+                    rows.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+    return rows[::-1]
+
+
+def save_report(rec: dict) -> dict:
+    """신고 한 건에 번호를 붙여 덧붙이고, 저장한 기록을 돌려준다."""
+    REPORTS.parent.mkdir(parents=True, exist_ok=True)
+    with _feedback_lock:
+        n = len(load_reports()) + 1
+        rec = {"no": n, "saved_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "status": "신고 요청", **rec}
+        with REPORTS.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    return rec
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -55,6 +98,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(self.analyzer.status())
         if path == "/api/examples":
             return self._json(load_examples())
+        if path == "/api/reports":
+            return self._json(load_reports()[:200])
         if path == "/api/labels":
             return self._json([{k: t[k] for k in ("id", "name", "severity")} for t in config.taxonomy()["toxicity"]])
         target = (STATIC / ("index.html" if path == "/" else path.lstrip("/"))).resolve()
@@ -63,12 +108,16 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, target.read_bytes(), TYPES.get(target.suffix, "application/octet-stream"))
 
     def do_POST(self):
-        if self.path not in ("/api/analyze", "/api/analyze_stream"):
+        if self.path not in ("/api/analyze", "/api/analyze_stream", "/api/feedback", "/api/report"):
             return self._json({"error": "not found"}, 404)
         try:
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         except json.JSONDecodeError:
             return self._json({"error": "JSON 형식이 아닙니다."}, 400)
+        if self.path == "/api/feedback":
+            return self._feedback(body)
+        if self.path == "/api/report":
+            return self._report(body)
         text = (body.get("text") or "").strip()
         if not text:
             return self._json({"error": "민원 내용이 비어 있습니다."}, 400)
@@ -80,6 +129,59 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(self.analyzer.analyze(text, body.get("backend")))
         except Exception as e:  # 데모가 멈추지 않도록 오류를 화면에 보여 준다
             return self._json({"error": f"분석 중 오류: {e}"}, 500)
+
+    def _feedback(self, body: dict) -> None:
+        """판정 정정: 원문·모델 판정·담당자가 고친 판정을 함께 저장."""
+        labels = {t["id"] for t in config.taxonomy()["toxicity"]}
+        original = str(body.get("original") or "")
+        sents = body.get("sentences") or []
+        if not original or len(original) > MAX_CHARS or not isinstance(sents, list) or len(sents) > 100:
+            return self._json({"error": "정정 내용이 올바르지 않습니다."}, 400)
+        clean_sents = []
+        for x in sents:
+            pred = [l for l in x.get("predicted", []) if l in labels]
+            corr = [l for l in x.get("corrected", []) if l in labels]
+            clean_sents.append({"text": str(x.get("text", ""))[:MAX_CHARS], "predicted": pred, "corrected": corr})
+        rec = {
+            "channel": str(body.get("channel") or "")[:50],
+            "engine": str(body.get("engine") or "")[:80],
+            "original": original,
+            "predicted_intensity": int(body.get("predicted_intensity", 0)),
+            "corrected_intensity": max(0, min(4, int(body.get("corrected_intensity", 0)))),
+            "sentences": clean_sents,
+            "changed": any(set(x["predicted"]) != set(x["corrected"]) for x in clean_sents)
+            or int(body.get("predicted_intensity", 0)) != int(body.get("corrected_intensity", 0)),
+            "note": str(body.get("note") or "")[:500],
+        }
+        try:
+            n = save_feedback(rec)
+        except OSError as e:
+            return self._json({"error": f"저장하지 못했습니다: {e}"}, 500)
+        return self._json({"saved": n, "changed": rec["changed"]})
+
+    def _report(self, body: dict) -> None:
+        """신고 요청: 신고서 초안과 요약 정보를 저장 (실제 기관 전송은 하지 않음)."""
+        original = str(body.get("original") or "")
+        report = str(body.get("body") or "")
+        if not original or len(original) > MAX_CHARS or not report or len(report) > 4 * MAX_CHARS:
+            return self._json({"error": "신고 내용이 올바르지 않습니다."}, 400)
+        short = lambda v, n=200: str(v or "")[:n]
+        rec = {
+            "channel": short(body.get("channel"), 50),
+            "title": short(body.get("title"), 80),
+            "intensity": max(0, min(4, int(body.get("intensity", 0)))),
+            "labels": [short(x, 30) for x in (body.get("labels") or [])][:10],
+            "flagged": [{"label": short(x.get("label"), 30), "text": short(x.get("text"), 300)}
+                        for x in (body.get("flagged") or []) if isinstance(x, dict)][:20],
+            "laws": [short(x, 120) for x in (body.get("laws") or [])][:10],
+            "original": original,
+            "body": report,
+        }
+        try:
+            saved = save_report(rec)
+        except OSError as e:
+            return self._json({"error": f"저장하지 못했습니다: {e}"}, 500)
+        return self._json({"no": saved["no"], "saved_at": saved["saved_at"], "total": saved["no"]})
 
     def _stream(self, text: str, backend: str | None, live: bool) -> None:
         """모델이 쓰는 글자를 한 줄 JSON(NDJSON)으로 바로바로 보내고, 마지막 줄에 전체 결과를 보낸다."""
