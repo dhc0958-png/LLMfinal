@@ -70,9 +70,7 @@
   - 이 데이터로 학습한 모델(`large2_ai`)은 차별 시험 성능이 더 좋았지만, 데이터 약관 때문에 모델과 학습 데이터를 저장소에 올리지 못했습니다. 아래 '결과'에 비교를 적었습니다.
   - 최종 모델(`large2`)은 AI Hub 없이 학습했기 때문에, 이 데이터가 없어도 최종 결과를 재현할 수 있습니다.
 - 커뮤니티 시험 세트와 DC 댓글 가짜 라벨: 커뮤니티 원문이 들어 있어 올리지 않았습니다. 평가에만 썼고 학습에는 쓰지 않았습니다.
-- 학습한 모델 파일: 용량 때문에 올리지 않았습니다. 아래 순서대로 학습하면 다시 만들 수 있습니다.
-  - 분류기 large2: 1.4GB
-  - 정화 모델 GGUF: 약 2GB
+- 학습한 모델 파일: 용량 때문에 저장소 대신 [Releases](https://github.com/dhc0958-png/LLMfinal/releases)에 올렸습니다. 아래 '학습한 모델 받기'를 보세요.
 
 ## 재현 방법
 
@@ -85,6 +83,21 @@ python scripts/unpack_data.py
 ```
 
 `unpack_data.py`는 `data/public/classifier_train.jsonl.gz`를 풀어 줍니다. GitHub는 100MB가 넘는 파일을 받지 않아서 압축해 두었습니다.
+
+### 학습한 모델 받기
+
+다시 학습하지 않고 바로 실행하려면 [Releases](https://github.com/dhc0958-png/LLMfinal/releases)에서 모델 파일을 받습니다.
+
+| 파일 | 크기 | 둘 곳 |
+|---|---|---|
+| `classifier_large2.zip` | 1.3GB | 풀어서 `outputs/classifier_large2/` |
+| `cushion-3b-q4_k_m.gguf` | 1.9GB | `models/cushion-3b-q4_k_m.gguf` |
+
+- 분류기는 `klue/roberta-large`를 미세조정한 최종 모델입니다. 차별 기준값 0.80이 이미 들어 있고, AI Hub 데이터는 쓰지 않았습니다.
+- 정화 모델은 `Qwen2.5-3B-Instruct`를 미세조정해 4비트로 줄인 것입니다. Qwen Research License(비상업 연구용, https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE)를 따릅니다.
+- 정화 모델을 데모에서 쓰려면 llama.cpp 서버도 필요합니다. 아래 '5. 데모'를 보세요.
+
+이 모델들을 받으면 2, 3번 학습은 건너뛰어도 됩니다.
 
 ### 2. 분류기 학습
 
@@ -137,7 +150,9 @@ python -m cushion.demo
 
 - 정화 모델: `models/cushion-3b-q4_k_m.gguf`
 - 분류기: `outputs/classifier_large2/`. 없으면 `outputs/classifier/`를 씁니다.
-- llama.cpp 서버: `tools/llama.cpp/bin/llama-server.exe` (llama.cpp 릴리스 b12493, Windows CPU 버전)
+- llama.cpp 서버: `tools/llama.cpp/bin/llama-server.exe`
+  - https://github.com/ggml-org/llama.cpp/releases/tag/b12493 에서 Windows CPU 버전(`llama-b12493-bin-win-cpu-x64.zip`)을 받아 `tools/llama.cpp/bin/`에 풉니다.
+  - 데모를 켜면 llama.cpp 서버도 함께 켜집니다.
 
 노트북 CPU(i5-1240P)에서 민원 1건에 10~20초 걸립니다.
 
